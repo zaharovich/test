@@ -8,6 +8,16 @@ wp-content/wp-cache-config.php
 wp-content/cache/
 wp-content/debug.log
 
+# Backup files
+*.wpress
+*.sql
+*.zip
+*.tar.gz
+*.bak
+
+# AI1WM backups
+wp-content/ai1wm-backups/
+
 # Node.js
 node_modules/
 npm-debug.log*
