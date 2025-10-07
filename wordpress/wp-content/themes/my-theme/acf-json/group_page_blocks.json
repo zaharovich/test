@@ -1,0 +1,387 @@
+{
+    "key": "group_page_blocks",
+    "title": "Page Content Blocks",
+    "fields": [
+        {
+            "key": "field_content_blocks",
+            "label": "Content Blocks",
+            "name": "content_blocks",
+            "type": "flexible_content",
+            "layouts": {
+                "hero_slider": {
+                    "key": "layout_hero_slider",
+                    "name": "hero_slider",
+                    "label": "Hero Slider",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_hero_title",
+                            "label": "Заголовок",
+                            "name": "title",
+                            "type": "text",
+                            "default_value": "Миша Геймінг Бездротова Logitech G502",
+                            "placeholder": "Введіть заголовок"
+                        },
+                        {
+                            "key": "field_hero_subtitle",
+                            "label": "Підзаголовок",
+                            "name": "subtitle",
+                            "type": "textarea",
+                            "default_value": "Найкраще рішення для вашої гри та роботи",
+                            "placeholder": "Введіть підзаголовок"
+                        },
+                        {
+                            "key": "field_hero_button_text",
+                            "label": "Текст кнопки",
+                            "name": "button_text",
+                            "type": "text",
+                            "default_value": "Переваги",
+                            "placeholder": "Введіть текст кнопки"
+                        },
+                        {
+                            "key": "field_hero_button_link",
+                            "label": "Посилання кнопки",
+                            "name": "button_link",
+                            "type": "select",
+                            "instructions": "Виберіть блок, до якого буде відбуватися плавний скрол при кліку на кнопку",
+                            "choices": {
+                                "": "Не вибрано",
+                                "hero": "Hero Slider (Головна)",
+                                "advantages": "Переваги",
+                                "about": "Про нас (Текст + Галерея)",
+                                "contact-form": "Форма зворотного зв'язку",
+                                "contacts": "Контакти",
+                                "faq": "Часті питання"
+                            },
+                            "default_value": "advantages",
+                            "allow_null": 1,
+                            "multiple": 0,
+                            "ui": 1,
+                            "ajax": 0,
+                            "return_format": "value",
+                            "placeholder": "Виберіть блок..."
+                        },
+                        {
+                            "key": "field_hero_slides",
+                            "label": "Слайди",
+                            "name": "slides",
+                            "type": "repeater",
+                            "min": 1,
+                            "max": 10,
+                            "layout": "table",
+                            "button_label": "Додати слайд",
+                            "sub_fields": [
+                                {
+                                    "key": "field_slide_image",
+                                    "label": "Зображення",
+                                    "name": "image",
+                                    "type": "image",
+                                    "return_format": "url",
+                                    "preview_size": "medium",
+                                    "library": "all",
+                                    "mime_types": "jpg,jpeg,png,webp"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "advantages": {
+                    "key": "layout_advantages",
+                    "name": "advantages",
+                    "label": "Переваги",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_advantages_title",
+                            "label": "Заголовок секції",
+                            "name": "title",
+                            "type": "text",
+                            "default_value": "Переваги Logitech G502",
+                            "placeholder": "Введіть заголовок"
+                        },
+                        {
+                            "key": "field_advantages_list",
+                            "label": "Список переваг",
+                            "name": "advantages_list",
+                            "type": "repeater",
+                            "min": 1,
+                            "max": 10,
+                            "layout": "block",
+                            "button_label": "Додати перевагу",
+                            "sub_fields": [
+                                {
+                                    "key": "field_advantage_icon",
+                                    "label": "Іконка (Material Icons)",
+                                    "name": "icon",
+                                    "type": "text",
+                                    "default_value": "star",
+                                    "placeholder": "gps_fixed, flash_on, battery_charging_full, etc."
+                                },
+                                {
+                                    "key": "field_advantage_title",
+                                    "label": "Заголовок переваги",
+                                    "name": "title",
+                                    "type": "text",
+                                    "placeholder": "Введіть заголовок"
+                                },
+                                {
+                                    "key": "field_advantage_description",
+                                    "label": "Опис переваги",
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "placeholder": "Введіть опис"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "text_image": {
+                    "key": "layout_text_image",
+                    "name": "text_image",
+                    "label": "Текст + Галерея",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_text_image_title",
+                            "label": "Заголовок",
+                            "name": "title",
+                            "type": "text",
+                            "default_value": "Lorem Ipsum Dolor",
+                            "placeholder": "Введіть заголовок"
+                        },
+                        {
+                            "key": "field_text_image_content",
+                            "label": "Контент",
+                            "name": "content",
+                            "type": "wysiwyg",
+                            "default_value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+                            "placeholder": "Введіть контент"
+                        },
+                        {
+                            "key": "field_text_image_button_text",
+                            "label": "Текст кнопки",
+                            "name": "button_text",
+                            "type": "text",
+                            "default_value": "Замовити",
+                            "placeholder": "Введіть текст кнопки"
+                        },
+                        {
+                            "key": "field_text_image_button_link",
+                            "label": "Посилання кнопки",
+                            "name": "button_link",
+                            "type": "select",
+                            "instructions": "Виберіть блок, до якого буде відбуватися плавний скрол при кліку на кнопку",
+                            "choices": {
+                                "": "Не вибрано",
+                                "hero": "Hero Slider (Головна)",
+                                "advantages": "Переваги",
+                                "about": "Про нас (Текст + Галерея)",
+                                "contact-form": "Форма зворотного зв'язку",
+                                "contacts": "Контакти",
+                                "faq": "Часті питання"
+                            },
+                            "default_value": "",
+                            "allow_null": 1,
+                            "multiple": 0,
+                            "ui": 1,
+                            "ajax": 0,
+                            "return_format": "value",
+                            "placeholder": "Виберіть блок..."
+                        },
+                        {
+                            "key": "field_text_image_gallery",
+                            "label": "Галерея зображень",
+                            "name": "gallery",
+                            "type": "gallery",
+                            "min": 1,
+                            "max": 10,
+                            "preview_size": "medium",
+                            "library": "all",
+                            "mime_types": "jpg,jpeg,png,webp"
+                        }
+                    ]
+                },
+                "contact_form": {
+                    "key": "layout_contact_form",
+                    "name": "contact_form",
+                    "label": "Форма зворотного зв'язку",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_contact_form_title",
+                            "label": "Заголовок форми",
+                            "name": "title",
+                            "type": "text",
+                            "default_value": "Форма зворотного зв'язку",
+                            "placeholder": "Введіть заголовок"
+                        },
+                        {
+                            "key": "field_contact_form_email",
+                            "label": "Email для отримання заявок",
+                            "name": "email",
+                            "type": "email",
+                            "default_value": "info@example.com",
+                            "placeholder": "Введіть email"
+                        },
+                        {
+                            "key": "field_contact_form_categories",
+                            "label": "Категорії для вибору",
+                            "name": "categories",
+                            "type": "repeater",
+                            "min": 1,
+                            "max": 10,
+                            "layout": "table",
+                            "button_label": "Додати категорію",
+                            "sub_fields": [
+                                {
+                                    "key": "field_category_value",
+                                    "label": "Значення",
+                                    "name": "value",
+                                    "type": "text",
+                                    "placeholder": "gaming, office, design, etc."
+                                },
+                                {
+                                    "key": "field_category_label",
+                                    "label": "Назва",
+                                    "name": "label",
+                                    "type": "text",
+                                    "placeholder": "Геймінг, Офісна робота, тощо."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "contacts": {
+                    "key": "layout_contacts",
+                    "name": "contacts",
+                    "label": "Контакти",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_contacts_title",
+                            "label": "Заголовок секції",
+                            "name": "title",
+                            "type": "text",
+                            "default_value": "Контакти",
+                            "placeholder": "Введіть заголовок"
+                        },
+                        {
+                            "key": "field_contacts_map",
+                            "label": "Карта (iframe код)",
+                            "name": "map_iframe",
+                            "type": "textarea",
+                            "default_value": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5079.3252472746535!2d30.56200383755595!3d50.42939088680862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cf75fefe75bd%3A0x32e34e0e4c533f4e!2z0KHQv9GW0LLQvtGH0LU!5e1!3m2!1sru!2sua!4v1759766934688!5m2!1sru!2sua",
+                            "placeholder": "Вставьте iframe код карты"
+                        },
+                        {
+                            "key": "field_contacts_phone",
+                            "label": "Номер телефону",
+                            "name": "phone",
+                            "type": "text",
+                            "default_value": "+38 (012) 345-67-89",
+                            "placeholder": "Введіть номер телефону"
+                        },
+                        {
+                            "key": "field_contacts_email",
+                            "label": "Email",
+                            "name": "email",
+                            "type": "email",
+                            "default_value": "info@example.com",
+                            "placeholder": "Введіть email"
+                        },
+                        {
+                            "key": "field_contacts_address",
+                            "label": "Адреса",
+                            "name": "address",
+                            "type": "text",
+                            "default_value": "вулиця Лаврська, 31, Київ, 02000",
+                            "placeholder": "Введіть адресу"
+                        },
+                        {
+                            "key": "field_contacts_social",
+                            "label": "Соціальні мережі",
+                            "name": "social_links",
+                            "type": "repeater",
+                            "min": 0,
+                            "max": 5,
+                            "layout": "table",
+                            "button_label": "Додати соціальну мережу",
+                            "sub_fields": [
+                                {
+                                    "key": "field_social_icon",
+                                    "label": "Іконка (Material Icons)",
+                                    "name": "icon",
+                                    "type": "text",
+                                    "placeholder": "facebook, photo_camera, alternate_email, etc."
+                                },
+                                {
+                                    "key": "field_social_url",
+                                    "label": "URL",
+                                    "name": "url",
+                                    "type": "url",
+                                    "placeholder": "https://facebook.com"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "faq": {
+                    "key": "layout_faq",
+                    "name": "faq",
+                    "label": "Часті питання",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_faq_title",
+                            "label": "Заголовок секції",
+                            "name": "title",
+                            "type": "text",
+                            "default_value": "Часті питання",
+                            "placeholder": "Введіть заголовок"
+                        },
+                        {
+                            "key": "field_faq_items",
+                            "label": "Список питань",
+                            "name": "faq_items",
+                            "type": "repeater",
+                            "min": 1,
+                            "max": 20,
+                            "layout": "block",
+                            "button_label": "Додати питання",
+                            "sub_fields": [
+                                {
+                                    "key": "field_faq_question",
+                                    "label": "Питання",
+                                    "name": "question",
+                                    "type": "text",
+                                    "placeholder": "Введіть питання"
+                                },
+                                {
+                                    "key": "field_faq_answer",
+                                    "label": "Відповідь",
+                                    "name": "answer",
+                                    "type": "textarea",
+                                    "placeholder": "Введіть відповідь"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "front-page.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label"
+}

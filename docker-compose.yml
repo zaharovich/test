@@ -1,0 +1,47 @@
+version: '3.9'
+
+services:
+  wordpress:
+    build: ./docker
+    container_name: poly_wordpress
+    ports:
+      - "8784:80"
+    environment:
+      WORDPRESS_DB_HOST: poly_db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - ./wordpress:/var/www/html
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+      - ./.env:/var/www/.env
+    depends_on:
+      - db
+      - mailhog
+
+  db:
+    image: mysql:8.0
+    container_name: poly_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - poly_db_data:/var/lib/mysql
+
+  mailhog:
+    image: mailhog/mailhog
+    platform: linux/amd64
+    container_name: poly_mailhog
+    ports:
+      - "8025:8025"  # Web UI
+      - "1025:1025"  # SMTP
+
+volumes:
+  poly_db_data:
+
+networks:
+  default:
+    driver: bridge

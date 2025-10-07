@@ -1,0 +1,166 @@
+{
+    "key": "group_popup_settings",
+    "title": "Настройки попапа",
+    "fields": [
+        {
+            "key": "field_popup_enabled",
+            "label": "Увімкнути попап",
+            "name": "popup_enabled",
+            "type": "true_false",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "Увімкнено",
+            "ui_off_text": "Вимкнено"
+        },
+        {
+            "key": "field_popup_image",
+            "label": "Зображення попапа",
+            "name": "popup_image",
+            "type": "image",
+            "return_format": "url",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_popup_trigger_type",
+            "label": "Тип спрацьовування",
+            "name": "popup_trigger_type",
+            "type": "radio",
+            "choices": {
+                "scroll": "При прокрутці",
+                "time": "За часом",
+                "both": "Прокрутка АБО час"
+            },
+            "default_value": "both",
+            "layout": "vertical",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_popup_scroll_percentage",
+            "label": "Відсоток прокрутки для показу",
+            "name": "popup_scroll_percentage",
+            "type": "number",
+            "default_value": 30,
+            "min": 10,
+            "max": 90,
+            "step": 5,
+            "append": "%",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    },
+                    {
+                        "field": "field_popup_trigger_type",
+                        "operator": "!=",
+                        "value": "time"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_popup_delay_time",
+            "label": "Затримка показу (секунди)",
+            "name": "popup_delay_time",
+            "type": "number",
+            "default_value": 15,
+            "min": 5,
+            "max": 60,
+            "step": 5,
+            "append": "сек",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    },
+                    {
+                        "field": "field_popup_trigger_type",
+                        "operator": "!=",
+                        "value": "scroll"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_popup_show_once",
+            "label": "Показувати тільки один раз",
+            "name": "popup_show_once",
+            "type": "radio",
+            "choices": {
+                "session": "За сесію",
+                "day": "За день",
+                "week": "За тиждень",
+                "never": "Ніколи не показувати повторно"
+            },
+            "default_value": "session",
+            "layout": "vertical",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_popup_pages",
+            "label": "Сторінки для показу",
+            "name": "popup_pages",
+            "type": "checkbox",
+            "choices": {
+                "front_page": "Головна сторінка",
+                "all_pages": "Всі сторінки",
+                "specific_pages": "Конкретні сторінки"
+            },
+            "default_value": ["front_page"],
+            "layout": "vertical",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_popup_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "theme-options"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label"
+}
